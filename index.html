@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>La Colindat în România</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "./lib/three.module.js",
+  "three/addons/": "./lib/"
+} }
+</script>
+</head>
+<body>
+<div id="menu" class="screen">
+  <img src="logo.png" class="logo" alt="La Colindat în România">
+  <div class="buttons">
+    <button id="btnContinue">CONTINUĂ JOCUL</button>
+    <button id="btnNew">JOC NOU</button>
+    <button id="btnSettings">SETĂRI</button>
+    <button id="btnCustom">PERSONALIZARE</button>
+    <button id="btnControls">COMENZI</button>
+  </div>
+</div>
+
+<div id="settings" class="screen hidden panel">
+  <h2>SETĂRI</h2>
+  <label>Calitate grafică
+    <select id="setQuality"><option value="low">Low</option><option value="medium">Medium</option><option value="high" selected>High</option><option value="ultra">Ultra</option></select></label>
+  <label>Volum muzică <input type="range" id="setMusic" min="0" max="1" step="0.05" value="0.4"></label>
+  <label>Volum efecte <input type="range" id="setSfx" min="0" max="1" step="0.05" value="0.7"></label>
+  <label>Sensibilitate cameră <input type="range" id="setSens" min="0.5" max="3" step="0.1" value="1"></label>
+  <label>Ninsoare <input type="checkbox" id="setSnow" checked></label>
+  <button class="back">ÎNAPOI</button>
+</div>
+
+<div id="custom" class="screen hidden panel">
+  <h2>PERSONALIZARE</h2>
+  <label>Personaj <select id="cGender"><option value="boy">Băiat</option><option value="girl">Fată</option></select></label>
+  <label>Culoare geacă <input type="color" id="cJacket" value="#b3202a"></label>
+  <label>Culoare pantaloni <input type="color" id="cPants" value="#22304a"></label>
+  <label>Culoare căciulă <input type="color" id="cHat" value="#f2f2f2"></label>
+  <label>Culoare păr <input type="color" id="cHair" value="#3b2414"></label>
+  <label>Ten <input type="color" id="cSkin" value="#e8b896"></label>
+  <button class="back">SALVEAZĂ</button>
+</div>
+
+<div id="controls" class="screen hidden panel">
+  <h2>COMENZI</h2>
+  <p>W A S D – mers &nbsp;·&nbsp; SHIFT – alergat &nbsp;·&nbsp; SPAȚIU – săritură</p>
+  <p>Mouse – cameră (click pe ecran pentru a bloca mouse-ul)</p>
+  <p>V – First / Third Person &nbsp;·&nbsp; E – sună la ușă / colindă / interacționează</p>
+  <p>F – aruncă bulgăre &nbsp;·&nbsp; G – invită copii în gașcă &nbsp;·&nbsp; B – dans</p>
+  <p>M – hartă mare &nbsp;·&nbsp; I – inventar &nbsp;·&nbsp; Z – dormi (ziua următoare, doar noaptea) &nbsp;·&nbsp; ESC – pauză</p>
+  <p>Controller (gamepad) suportat: stick stânga mers, stick dreapta cameră, A săritură, X interacțiune.</p>
+  <button class="back">ÎNAPOI</button>
+</div>
+
+<div id="hud" class="hidden">
+  <div id="topLeft">
+    <div id="date">24 Decembrie</div>
+    <div id="clock">17:00</div>
+    <div id="temp">-3°C</div>
+    <div id="money">💰 0 lei</div>
+  </div>
+  <div id="objectives"></div>
+  <canvas id="minimap" width="180" height="180"></canvas>
+  <div id="prompt" class="hidden"></div>
+  <div id="toast"></div>
+  <div id="crosshair">+</div>
+  <div id="touch" class="hidden">
+    <div id="joy"><div id="joyKnob"></div></div>
+    <div id="tbtns">
+      <button data-k="KeyE">E</button><button data-k="Space">⤒</button>
+      <button data-k="KeyF">❄</button><button data-k="KeyG">👥</button>
+      <button data-k="KeyV">👁</button><button data-k="KeyB">💃</button>
+      <button data-k="KeyN">☃</button><button data-k="KeyI">🎒</button>
+      <button data-k="KeyM">🗺</button><button data-k="KeyZ">😴</button>
+      <button data-k="ShiftLeft">🏃</button><button data-k="Escape">⏸</button>
+    </div>
+  </div>
+</div>
+
+<div id="inventory" class="screen hidden panel">
+  <h2>INVENTAR & COLECȚIE</h2>
+  <div id="invList"></div>
+  <button class="closeOverlay">ÎNCHIDE (I)</button>
+</div>
+
+<div id="bigmap" class="screen hidden">
+  <canvas id="bigmapCanvas" width="700" height="700"></canvas>
+  <p>Hartă – apasă M pentru a închide</p>
+</div>
+
+<div id="carol" class="screen hidden panel">
+  <h2>Alege un colind</h2>
+  <div id="carolList"></div>
+</div>
+
+<div id="dialog" class="hidden"><div id="dialogName"></div><div id="dialogText"></div></div>
+
+<div id="pause" class="screen hidden panel">
+  <h2>PAUZĂ</h2>
+  <button id="btnResume">CONTINUĂ</button>
+  <button id="btnSave">SALVEAZĂ</button>
+  <button id="btnMenu">MENIU PRINCIPAL</button>
+</div>
+
+<div id="loading" class="screen hidden"><img src="logo.png" class="logo"><p>Se încarcă lumea...</p></div>
+
+<script type="module" src="game.js"></script>
+</body>
+</html>
